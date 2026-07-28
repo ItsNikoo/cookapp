@@ -1,0 +1,19 @@
+.layout {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Планшеты */
+@media (min-width: 768px) {
+    .layout {
+        padding: 0 24px;
+    }
+}
+
+/* Десктоп */
+@media (min-width: 1024px) {
+    .layout {
+        padding: 0 40px;
+    }
+}
