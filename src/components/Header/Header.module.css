@@ -37,11 +37,11 @@
     font-size: 14px;
     padding: 6px 10px;
     border-radius: 4px;
-    transition: all 0.3s ease;
 }
 
 .navItem:hover {
-    background-color: var(--color-primary);
+    text-decoration: underline;
+    color: var(--color-primary);
 }
 
 /* Планшеты */

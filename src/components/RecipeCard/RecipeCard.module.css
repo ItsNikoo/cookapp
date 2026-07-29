@@ -34,28 +34,34 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
   min-width: 0;
-}
-
-.title,
-.line,
-.lineShort {
-  border-radius: 999px;
 }
 
 .title {
   font-size: 16px;
+  font-weight: 700;
 }
 
-.line {
-  width: 100%;
-  height: 12px;
+.category {
+  font-size: 14px;
+  background-color: #fff;
+  width: fit-content;
+  padding: 0 10px;
+  border-radius: 40px;
+  border: 1px solid var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.lineShort {
-  width: 80%;
-  height: 12px;
+.category::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  flex-shrink: 0;
 }
 
 /* От 600px и шире — фото крупнее */
@@ -69,8 +75,8 @@
     height: 260px;
   }
 
-  .title{
-    font-size: 18px;
-    font-weight: 500;
+  .title {
+    font-size: 20px;
+    font-weight: 700;
   }
 }

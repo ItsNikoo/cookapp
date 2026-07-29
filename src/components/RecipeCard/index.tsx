@@ -1,6 +1,13 @@
 import styles from "./RecipeCard.module.css"
 import type {Recipe} from "../../types.ts";
 
+const categories = [
+  {category: "breakfast", title: "Завтраки"},
+  {category: "lunch", title: "Обеды"},
+  {category: "dinner", title: "Ужины"},
+  {category: "dessert", title: "Десерты"}
+]
+
 export default function RecipeCard({recipe}: { recipe: Recipe }) {
   return (
     <article className={styles.card} aria-hidden="true">
@@ -9,8 +16,9 @@ export default function RecipeCard({recipe}: { recipe: Recipe }) {
       </div>
       <div className={styles.content}>
         <div className={styles.title}>{recipe.name}</div>
-        <div className={styles.line}/>
-        <div className={styles.lineShort}/>
+        <div className={styles.category}>
+          {categories.find((c) => c.category === recipe.category)?.title}
+        </div>
       </div>
     </article>
   )

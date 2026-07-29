@@ -1,14 +1,16 @@
-import styles from "./QueryInput.module.css"
+import styles from "./SearchBar.module.css"
 
-interface QueryInputProps {
+interface SearchBarProps {
+  query: string
   setQuery: (query: string) => void;
 }
 
-export default function QueryInput({setQuery}: QueryInputProps) {
+export default function SearchBar({query, setQuery}: SearchBarProps) {
   return (
     <div className={styles.queryInputContainer}>
       <input className={styles.input}
-             type="text"
+             type="search"
+             value={query}
              placeholder={"Найдите рецепт..."}
              onChange={(e) => setQuery(e.target.value)}/>
     </div>

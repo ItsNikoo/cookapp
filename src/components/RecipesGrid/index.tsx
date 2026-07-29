@@ -1,13 +1,17 @@
 import RecipeCard from "../RecipeCard";
 import styles from "./RecipesGrid.module.css";
-import {mockRecipes} from "../../data/recipes.ts";
+import type {Recipe} from "../../types.ts";
 
-export default function RecipesGrid() {
+interface RecipesGridProps {
+  recipes: Recipe[]
+}
+
+export default function RecipesGrid({recipes}: RecipesGridProps) {
   return (
     <section className={styles.grid} aria-label="Mock recipe grid">
-      {mockRecipes.map((recipe) => (
+      {recipes.length !== 0 ? recipes.map((recipe) => (
         <RecipeCard recipe={recipe} key={recipe.id}/>
-      ))}
+      )) : "Ничего не найдено..."}
     </section>
   );
 }
