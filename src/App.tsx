@@ -1,41 +1,29 @@
-import Header from './components/Header'
 import Layout from "./components/Layout";
-import {useEffect, useState} from "react";
-import RecipesGrid from "./components/RecipesGrid";
-import SearchBar from "./components/SearchBar";
+import {Route, Routes} from "react-router";
+import HomePage from "./pages/HomePage.tsx";
+import BreakfastsPage from "./pages/BreakfastsPage.tsx";
 import Footer from "./components/Footer";
-import {mockRecipes} from "./data/recipes.ts";
-import type {Recipe} from "./types.ts";
+import LunchesPage from "./pages/LunchesPage.tsx";
+import DinnersPage from "./pages/DinnersPage.tsx";
+import DessertsPage from "./pages/DessertsPage.tsx";
+import Index from "./pages/RecipeDetailPage";
 
 function App() {
-  const [query, setQuery] = useState("");
-  const [debouncedQuery, setDebouncedQuery] = useState("");
-
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      setDebouncedQuery(query);
-    }, 400)
-    return () => clearTimeout(timeoutId);
-  }, [query])
-
-  function filterRecipes(recipes: Recipe[], query: string): Recipe[] {
-    return recipes.filter((recipe) => {
-      return recipe.name
-        .toLowerCase()
-        .includes(query);
-    })
-  }
-
-  const normalizedQuery = debouncedQuery.trim().toLowerCase();
-
-  const filteredRecipes = filterRecipes(mockRecipes, normalizedQuery);
 
   return (
     <>
       <Layout>
-        <Header/>
-        <SearchBar query={query} setQuery={setQuery}/>
-        <RecipesGrid recipes={filteredRecipes}/>
+        <Routes>
+          <Route path="/" element={<HomePage/>}/>
+          <Route path="/breakfasts" element={<BreakfastsPage/>}/>
+          <Route path={"/breakfast/:id"} element={<Index/>}/>
+          <Route path={"/lunches"} element={<LunchesPage/>}/>
+          <Route path={"/lunch/:id"} element={<Index/>}/>
+          <Route path={"/dinners"} element={<DinnersPage/>}/>
+          <Route path={"/dinner/:id"} element={<Index/>}/>
+          <Route path={"/desserts"} element={<DessertsPage/>}/>
+          <Route path={"/dessert/:id"} element={<Index/>}/>
+        </Routes>
       </Layout>
       <Footer/>
     </>
