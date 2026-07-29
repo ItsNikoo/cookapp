@@ -1,5 +1,6 @@
 import logo from '../../assets/logo.png';
 import styles from './Header.module.css';
+import {ROUTES} from "../../navigation.ts";
 
 export default function Header() {
   return (
@@ -10,10 +11,11 @@ export default function Header() {
       </div>
       <div className={styles.lowerContainer}>
         <ul className={styles.nav}>
-          <li className={styles.navItem}>Завтраки</li>
-          <li className={styles.navItem}>Обеды</li>
-          <li className={styles.navItem}>Ужины</li>
-          <li className={styles.navItem}>Десерты</li>
+          {Object.values(ROUTES).map((route) => (
+            <li className={styles.navItem} key={route.path}>
+              {route.title}
+            </li>
+          ))}
         </ul>
       </div>
     </header>
