@@ -1,18 +1,18 @@
 export const ROUTES = {
   BREAKFASTS: {
     title: 'Завтраки',
-    path: "/breakfasts"
+    path: "/breakfasts",
   },
   LUNCHES: {
     title: "Обеды",
-    path: "/lunches"
+    path: "/lunches",
   },
   DINNERS: {
     title: "Ужины",
-    path: "/dinners"
+    path: "/dinners",
   },
   DESSERTS: {
     title: "Десерты",
-    path: "/desserts"
+    path: "/desserts",
   }
 }

@@ -1,0 +1,19 @@
+.categoryInput {
+  display: flex;
+  gap: 5px;
+  border-radius: 9px;
+  border: 1px solid #dedede;
+}
+
+.category {
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+.active {
+  background-color: var(--color-primary);
+  color: white;
+  font-weight: 500;
+}

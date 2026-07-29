@@ -35,6 +35,10 @@ export default function RecipeDetailPage() {
         </span>
         <h2 className={styles.title}>{recipe.name}</h2>
         <p className={styles.description}>{recipe.description}</p>
+        <div className={styles.detailsBlock}>
+          <h3 className={styles.detailsTitle}>Подробный рецепт</h3>
+          <p className={styles.detailsText}>{recipe.detailedRecipe}</p>
+        </div>
       </div>
     </article>
   );
